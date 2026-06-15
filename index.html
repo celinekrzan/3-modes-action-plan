@@ -253,7 +253,7 @@
 
 <div class="actions">
   <button class="btn-ghost" onclick="emailPlan()">Email it to me</button>
-  <button class="btn-primary" onclick="downloadPlan()">Save as PDF</button>
+  <button class="btn-primary" onclick="downloadPlan()">Save my plan</button>
 </div>
 
 <script>
@@ -349,8 +349,17 @@ function buildText(){
   return L.join('\n');
 }
 
-// Save my plan -> print-ready PDF (browser "Save as PDF")
-function downloadPlan(){ window.print(); }
+function downloadPlan(){
+  const text=buildText();
+  if(navigator.share){
+    navigator.share({title:'My 3 Modes Action Plan',text:text}).catch(()=>{});
+  } else {
+    const a=document.createElement('a');
+    a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);
+    a.download='my-3-modes-action-plan.txt';
+    a.click();
+  }
+}
 
 function emailPlan(){
   window.location.href='mailto:?subject='+encodeURIComponent('My 3 Modes Action Plan')+'&body='+encodeURIComponent(buildText());
