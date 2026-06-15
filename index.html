@@ -256,6 +256,7 @@
   <button class="btn-primary" onclick="downloadPlan()">Save my plan</button>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 // build 5 sorting-lens rows
 const LENS_N=5;
@@ -350,15 +351,18 @@ function buildText(){
 }
 
 function downloadPlan(){
-  const text=buildText();
-  if(navigator.share){
-    navigator.share({title:'My 3 Modes Action Plan',text:text}).catch(()=>{});
-  } else {
-    const a=document.createElement('a');
-    a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);
-    a.download='my-3-modes-action-plan.txt';
-    a.click();
-  }
+  const btn=document.querySelector('.btn-primary');
+  btn.textContent='Saving…';btn.disabled=true;
+  const el=document.querySelector('.wrap');
+  html2pdf().set({
+    margin:10,
+    filename:'my-3-modes-action-plan.pdf',
+    image:{type:'jpeg',quality:0.95},
+    html2canvas:{scale:2,useCORS:true,scrollY:0},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+  }).from(el).save().then(()=>{
+    btn.textContent='Save my plan';btn.disabled=false;
+  });
 }
 
 function emailPlan(){
