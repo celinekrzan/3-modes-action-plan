@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 3 Modes — Your Action Plan</title>
+<style>
+  :root{
+    --navy:#1F242B; --blue:#004AAD; --blue2:#005BBB; --yellow:#FFC72C;
+    --cyan:#05E0E9; --tint:#ECF2FB; --tint2:#CFE4F5; --grey:#6A6E73;
+    --line:#E2E8F2; --white:#fff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:Arial,Helvetica,sans-serif;color:var(--navy);
+    background:#F4F7FC;line-height:1.45;font-size:16px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 120px;}
+  header.hero{
+    background:linear-gradient(160deg,var(--blue) 0%,#003a86 100%);
+    color:#fff;padding:38px 22px 30px;border-radius:0 0 22px 22px;
+    margin:0 -18px 22px;
+  }
+  .hero .kicker{letter-spacing:.18em;font-size:12px;font-weight:700;color:var(--yellow);text-transform:uppercase;margin:0 0 10px;}
+  .hero h1{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:800;}
+  .hero p{margin:0;color:#CFE4F5;font-size:15px;}
+  .progress{height:6px;background:rgba(255,255,255,.22);border-radius:6px;margin-top:18px;overflow:hidden;}
+  .progress span{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s;}
+  section{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:20px 18px;margin:0 0 18px;box-shadow:0 1px 3px rgba(20,40,80,.05);
+  }
+  .step{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--blue);background:var(--tint);
+    padding:5px 11px;border-radius:20px;margin-bottom:12px;}
+  h2{font-size:21px;margin:0 0 6px;font-weight:800;}
+  .sub{color:var(--grey);font-size:14px;margin:0 0 16px;}
+  label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;}
+  .hint{font-weight:400;color:var(--grey);font-size:13px;}
+  input[type=text],textarea,select{
+    width:100%;font-family:inherit;font-size:16px;color:var(--navy);
+    border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;
+  }
+  input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);}
+  textarea{min-height:62px;resize:vertical;}
+  /* sorting lens */
+  .lens{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .lens button{
+    font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--navy);
+    border-radius:12px;padding:14px 10px;text-align:center;transition:.15s;
+  }
+  .lens button small{display:block;font-weight:400;color:var(--grey);font-size:12px;margin-top:4px;}
+  .lens button.on{border-color:var(--blue);background:var(--tint);}
+  .lens button.on.brain{border-color:var(--cyan);background:#E6FAFB;}
+  /* mode cards */
+  .mode{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;}
+  .mode.assistant{border-top:5px solid var(--blue);}
+  .mode.strategist{border-top:5px solid var(--cyan);}
+  .mode.creator{border-top:5px solid var(--yellow);}
+  .mode h3{margin:0 0 2px;font-size:17px;}
+  .mode .tag{font-size:12px;color:var(--grey);margin:0 0 8px;}
+  .row3{display:grid;gap:10px;}
+  .pill{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;}
+  .exp{background:var(--tint);border-radius:14px;padding:16px;font-size:18px;line-height:2;font-weight:600;}
+  .exp input{display:inline-block;width:auto;min-width:90px;border:none;border-bottom:2px solid var(--blue);
+    border-radius:0;padding:2px 6px;font-weight:700;font-size:18px;background:transparent;}
+  .actions{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+    padding:12px 16px;display:flex;gap:10px;max-width:680px;margin:0 auto;}
+  .actions button{flex:1;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+    border:none;border-radius:11px;padding:14px 8px;}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-ghost{background:var(--tint);color:var(--blue);}
+  .saved{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--navy);
+    color:#fff;font-size:13px;padding:9px 16px;border-radius:30px;opacity:0;transition:.3s;pointer-events:none;}
+  .saved.show{opacity:1;}
+  /* resource cards */
+  .rcard{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--navy);
+    border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;transition:.15s;}
+  .rcard:active{background:var(--tint);}
+  .ricon{flex:0 0 46px;height:46px;border-radius:11px;background:var(--blue);color:#fff;
+    font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;}
+  .ricon.git{background:var(--navy);font-size:20px;}
+  .rtext{flex:1;min-width:0;}
+  .rtext strong{display:block;font-size:15px;margin-bottom:2px;}
+  .rtext span{display:block;font-size:13px;color:var(--grey);line-height:1.35;}
+  .rarrow{flex:0 0 auto;color:var(--blue);font-size:20px;font-weight:700;}
+  /* sorting lens — multi row */
+  .lensrow{border:1.5px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px;}
+  .lensrow input[type=text]{border:none;border-bottom:1.5px solid var(--line);border-radius:0;padding:6px 2px;margin-bottom:9px;}
+  .lensrow input[type=text]:focus{border-bottom-color:var(--blue);}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .seg button{font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--grey);border-radius:9px;padding:9px 6px;transition:.15s;}
+  .seg button.on{border-color:var(--blue);background:var(--tint);color:var(--blue);}
+  .seg button.on.brain{border-color:var(--cyan);background:#E6FAFB;color:#0386a0;}
+  footer{text-align:center;color:var(--grey);font-size:13px;padding:8px 0 0;}
+  @media print{
+    .actions,.saved,.progress,.hint,.sub{display:none !important;}
+    .seg button{display:none;}
+    .seg button.on{display:block;}
+    body{background:#fff;font-size:12px;}
+    .wrap{padding-bottom:0;}
+    header.hero{background:#fff;color:var(--navy);border-radius:0;border-bottom:3px solid var(--blue);padding:0 0 14px;margin-bottom:18px;}
+    .hero .kicker{color:var(--blue);}
+    .hero p{color:var(--grey);}
+    section{break-inside:avoid;box-shadow:none;border:1px solid #ccc;}
+    input[type=text],textarea,select{border:none;border-bottom:1px solid #ddd;}
+    .rarrow,.ricon{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">The 3 Modes · Your Action Plan</p>
+    <h1>Build it in the room.</h1>
+    <p>One task to do faster. One decision to pressure-test. One thing to create. Fill it in on your phone — you keep it.</p>
+    <div class="progress"><span id="bar"></span></div>
+  </header>
+
+  <!-- 1. SORTING LENS -->
+  <section>
+    <span class="step">Step 1 · The Sorting Lens</span>
+    <h2>Sort 5 tasks from your week.</h2>
+    <p class="sub">Almost everything on your plate is one of two things. List a few real tasks and tap how each one leans — <strong>manual power</strong> (repeatable, low-judgment) or <strong>brain power</strong> (thinking, deciding, weighing). This sort becomes your action plan.</p>
+    <div id="lensList"></div>
+  </section>
+
+  <!-- 2. THREE MODE ACTION PLAN -->
+  <section>
+    <span class="step">Step 2 · Your Action Plan</span>
+    <h2>One row per mode.</h2>
+    <p class="sub">For each mode: the task, the first step, the day this week. You don't need all three — start where it's obvious.</p>
+
+    <div class="mode assistant">
+      <h3>The Assistant <span class="pill">Efficiency</span></h3>
+      <p class="tag">A task it can take off your plate.</p>
+      <div class="row3">
+        <div><label>Task to do faster</label><input type="text" id="a_task" placeholder="e.g. Summarize meeting notes into decisions"></div>
+        <div><label>First step</label><input type="text" id="a_step" placeholder="e.g. Paste my vault + last transcript"></div>
+        <div><label>Day this week</label><input type="text" id="a_day" placeholder="e.g. Tuesday"></div>
+      </div>
+      <label>How I'd apply this in my business <span class="hint">— jot notes</span></label>
+      <textarea id="a_notes" placeholder="Where in your week the Assistant fits, what you'd hand it first…"></textarea>
+    </div>
+
+    <div class="mode strategist">
+      <h3>The Strategist <span class="pill">Operations</span></h3>
+      <p class="tag">A real call it can pressure-test.</p>
+      <div class="row3">
+        <div><label>Decision to pressure-test</label><input type="text" id="s_task" placeholder="e.g. Which vendor to choose"></div>
+        <div><label>First step</label><input type="text" id="s_step" placeholder="e.g. Run it through the Board of Advisors prompt"></div>
+        <div><label>Day this week</label><input type="text" id="s_day" placeholder="e.g. Wednesday"></div>
+      </div>
+      <label>How I'd apply this in my business <span class="hint">— jot notes</span></label>
+      <textarea id="s_notes" placeholder="The recurring hard call it could pressure-test, the process you'd give it…"></textarea>
+    </div>
+
+    <div class="mode creator">
+      <h3>The Creator <span class="pill">Growth</span></h3>
+      <p class="tag">An output it drafts so you skip the blank page.</p>
+      <div class="row3">
+        <div><label>Output to create</label><input type="text" id="c_task" placeholder="e.g. LinkedIn post from this talk"></div>
+        <div><label>First step</label><input type="text" id="c_step" placeholder="e.g. Run the content skill on my notes"></div>
+        <div><label>Day this week</label><input type="text" id="c_day" placeholder="e.g. Thursday"></div>
+      </div>
+      <label>How I'd apply this in my business <span class="hint">— jot notes</span></label>
+      <textarea id="c_notes" placeholder="The output that keeps starting from a blank page, where your voice has to come through…"></textarea>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section>
+    <span class="step">Design Your Dashboard</span>
+    <h2>Your one morning page.</h2>
+    <p class="sub">If you opened one page each morning, what would it show you? Write down 3 to 5 things — don't worry about how yet. (Today's top 3, who's waiting on you, next meeting prep, what shipped…)</p>
+    <label>What my dashboard would show</label>
+    <textarea id="dash_notes" style="min-height:120px" placeholder="1. Today's top 3, pulled from email + calendar&#10;2. Who's waiting on a reply from me&#10;3. Prep for my next meeting&#10;4. …"></textarea>
+  </section>
+
+  <!-- 3. PILOT CARD -->
+  <section>
+    <span class="step">Step 3 · Your Pilot</span>
+    <h2>Pick one to actually run.</h2>
+    <p class="sub">Turn inspiration into one concrete pilot: one mode, one outcome, one first step.</p>
+    <label>The mode</label>
+    <select id="p_mode">
+      <option value="">Choose one…</option>
+      <option>The Assistant → Efficiency</option>
+      <option>The Strategist → Operations</option>
+      <option>The Creator → Growth</option>
+    </select>
+    <label>The business outcome</label>
+    <input type="text" id="p_outcome" placeholder="e.g. Save 2 hours a week on reporting">
+    <label>The workflow, decision, or output</label>
+    <input type="text" id="p_what" placeholder="Name the specific thing">
+    <label>The context it needs <span class="hint">— what to load first</span></label>
+    <input type="text" id="p_context" placeholder="e.g. about-me, my-company, last 4 reports">
+    <label>The first step</label>
+    <input type="text" id="p_step" placeholder="The very next action you'll take">
+  </section>
+
+  <!-- 4. TINY EXPERIMENT -->
+  <section>
+    <span class="step">Step 4 · Your Tiny Experiment</span>
+    <h2>Make it a commitment.</h2>
+    <p class="sub">One mode. One behavior. A short window.</p>
+    <div class="exp">
+      For the next <input type="text" id="e_days" size="3" placeholder="7"> days,
+      I will <input type="text" id="e_action" size="14" placeholder="do one thing">
+      so I can learn <input type="text" id="e_learn" size="14" placeholder="what">.
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section>
+    <span class="step">Take These With You</span>
+    <h2>Two things to grab.</h2>
+    <p class="sub">Your starter kit and a bonus tool — open or download to keep.</p>
+    <a class="rcard" href="ai-context-vault-setup.pdf" download>
+      <div class="ricon">PDF</div>
+      <div class="rtext">
+        <strong>The AI Context Vault — set up your first file</strong>
+        <span>Five steps, ~10 minutes. The three prompts live inside. Tap to download.</span>
+      </div>
+      <div class="rarrow">↓</div>
+    </a>
+    <a class="rcard" href="https://github.com/celinekrzan/clipify" target="_blank" rel="noopener">
+      <div class="ricon git">↗</div>
+      <div class="rtext">
+        <strong>Clipify</strong>
+        <span>My open-source skill that turns long videos into 9:16 social clips. Free on GitHub.</span>
+      </div>
+      <div class="rarrow">↗</div>
+    </a>
+  </section>
+
+  <footer>The 3 Modes · Celine Krzan · UB Entrepreneurship &amp; Orin</footer>
+</div>
+
+<div class="saved" id="toast">Saved</div>
+
+<div class="actions">
+  <button class="btn-ghost" onclick="emailPlan()">Email it to me</button>
+  <button class="btn-primary" onclick="downloadPlan()">Save as PDF</button>
+</div>
+
+<script>
+// build 5 sorting-lens rows
+const LENS_N=5;
+(function(){
+  const list=document.getElementById('lensList');
+  for(let i=1;i<=LENS_N;i++){
+    const row=document.createElement('div');row.className='lensrow';
+    row.innerHTML=
+      '<input type="text" id="lens_task'+i+'" placeholder="Task '+i+' on your plate…">'+
+      '<div class="seg">'+
+        '<button type="button" data-row="'+i+'" data-val="Manual power">Manual power</button>'+
+        '<button type="button" class="brain" data-row="'+i+'" data-val="Brain power">Brain power</button>'+
+      '</div>'+
+      '<input type="hidden" id="lens_pick'+i+'">';
+    list.appendChild(row);
+  }
+})();
+
+const ids=[];
+for(let i=1;i<=LENS_N;i++){ids.push('lens_task'+i,'lens_pick'+i);}
+ids.push('a_task','a_step','a_day','a_notes','s_task','s_step','s_day','s_notes',
+  'c_task','c_step','c_day','c_notes','dash_notes','p_mode','p_outcome','p_what','p_context','p_step',
+  'e_days','e_action','e_learn');
+const KEY='three_modes_plan';
+
+function markLens(i,val){
+  document.querySelectorAll('.seg button[data-row="'+i+'"]').forEach(b=>b.classList.toggle('on',b.dataset.val===val));
+}
+// restore
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+  ids.forEach(id=>{ if(saved[id]!=null){const el=document.getElementById(id); if(el) el.value=saved[id];}});
+  for(let i=1;i<=LENS_N;i++){ if(saved['lens_pick'+i]) markLens(i,saved['lens_pick'+i]); }
+}catch(e){}
+
+let tT;
+function toast(){const t=document.getElementById('toast');t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),900);}
+function save(){
+  const data={};
+  ids.forEach(id=>{const el=document.getElementById(id); if(el) data[id]=el.value;});
+  try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+  updateProgress(); toast();
+}
+ids.forEach(id=>{const el=document.getElementById(id); if(el) el.addEventListener('input',save);});
+
+document.querySelectorAll('.seg button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const i=b.dataset.row;
+    document.getElementById('lens_pick'+i).value=b.dataset.val;
+    markLens(i,b.dataset.val); save();
+  });
+});
+
+function updateProgress(){
+  const filled=ids.filter(id=>{const el=document.getElementById(id);return el&&el.value.trim();}).length;
+  document.getElementById('bar').style.width=Math.round(filled/ids.length*100)+'%';
+}
+updateProgress();
+
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function buildText(){
+  const L=[];
+  L.push('THE 3 MODES — MY ACTION PLAN');L.push('');
+  L.push('SORTING LENS');
+  for(let i=1;i<=LENS_N;i++){ if(v('lens_task'+i)) L.push('  • '+v('lens_task'+i)+'  →  '+(v('lens_pick'+i)||'(unsorted)')); }
+  L.push('');
+  L.push('ACTION PLAN');
+  L.push('  The Assistant (Efficiency)');
+  L.push('    Task: '+(v('a_task')||'—')+'  |  First step: '+(v('a_step')||'—')+'  |  Day: '+(v('a_day')||'—'));
+  if(v('a_notes')) L.push('    Notes: '+v('a_notes'));
+  L.push('  The Strategist (Operations)');
+  L.push('    Decision: '+(v('s_task')||'—')+'  |  First step: '+(v('s_step')||'—')+'  |  Day: '+(v('s_day')||'—'));
+  if(v('s_notes')) L.push('    Notes: '+v('s_notes'));
+  L.push('  The Creator (Growth)');
+  L.push('    Output: '+(v('c_task')||'—')+'  |  First step: '+(v('c_step')||'—')+'  |  Day: '+(v('c_day')||'—'));
+  if(v('c_notes')) L.push('    Notes: '+v('c_notes'));
+  L.push('');
+  L.push('MY DASHBOARD');
+  L.push('  '+(v('dash_notes')||'—'));
+  L.push('');
+  L.push('MY PILOT');
+  L.push('  Mode: '+(v('p_mode')||'—'));
+  L.push('  Outcome: '+(v('p_outcome')||'—'));
+  L.push('  Workflow/decision/output: '+(v('p_what')||'—'));
+  L.push('  Context: '+(v('p_context')||'—'));
+  L.push('  First step: '+(v('p_step')||'—'));
+  L.push('');
+  L.push('MY TINY EXPERIMENT');
+  L.push('  For the next '+(v('e_days')||'__')+' days, I will '+(v('e_action')||'____')+' so I can learn '+(v('e_learn')||'____')+'.');
+  return L.join('\n');
+}
+
+// Save my plan -> print-ready PDF (browser "Save as PDF")
+function downloadPlan(){ window.print(); }
+
+function emailPlan(){
+  window.location.href='mailto:?subject='+encodeURIComponent('My 3 Modes Action Plan')+'&body='+encodeURIComponent(buildText());
+}
+</script>
+</body>
+</html>
