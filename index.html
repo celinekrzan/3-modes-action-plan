@@ -83,6 +83,12 @@
   .ricon{flex:0 0 46px;height:46px;border-radius:11px;background:var(--blue);color:#fff;
     font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;}
   .ricon.git{background:var(--navy);font-size:20px;}
+  .ricon.deck{background:var(--yellow);color:var(--navy);font-size:11px;}
+  .ricon.skill{background:var(--navy);font-size:10px;}
+  .rnote{display:flex;align-items:flex-start;gap:8px;background:var(--tint);border-radius:12px;
+    padding:11px 13px;margin:18px 0 12px;font-size:13px;color:var(--navy);line-height:1.4;}
+  .rnote b{display:block;font-size:13px;margin-bottom:2px;}
+  .rnote span{color:var(--grey);}
   .rtext{flex:1;min-width:0;}
   .rtext strong{display:block;font-size:15px;margin-bottom:2px;}
   .rtext span{display:block;font-size:13px;color:var(--grey);line-height:1.35;}
@@ -226,23 +232,53 @@
   <!-- RESOURCES -->
   <section>
     <span class="step">Take These With You</span>
-    <h2>Two things to grab.</h2>
-    <p class="sub">Your starter kit and a bonus tool  -  open or download to keep.</p>
-    <a class="rcard" href="ai-context-vault-setup.pdf" download>
+    <h2>Five things to grab.</h2>
+    <p class="sub">Your starter kit, the slides, and three free skills  -  all yours to keep.</p>
+    <a class="rcard" href="https://drive.google.com/file/d/1T_WzjPSNJ1tRKJjkWGxwPh5KezaxRHyn/view?usp=sharing" target="_blank" rel="noopener">
       <div class="ricon">PDF</div>
       <div class="rtext">
         <strong>The AI Context Vault  -  set up your first file</strong>
-        <span>Five steps, ~10 minutes. The three prompts live inside. Tap to download.</span>
+        <span>Five steps, ~10 minutes. The three prompts live inside. Tap to open.</span>
       </div>
-      <div class="rarrow">↓</div>
+      <div class="rarrow">&#8599;</div>
+    </a>
+    <a class="rcard" href="https://docs.google.com/presentation/d/1J4dg0sYxh_AX1WfIdtTj8-nUB6T0TfoL8eOWZsSv6R0/edit?usp=sharing" target="_blank" rel="noopener">
+      <div class="ricon deck">DECK</div>
+      <div class="rtext">
+        <strong>The 3 Modes  -  the slides</strong>
+        <span>Everything we walked through today. Tap to open in Google Slides.</span>
+      </div>
+      <div class="rarrow">&#8599;</div>
+    </a>
+    <div class="rnote">
+      <div>
+        <b>The three below are skill files.</b>
+        <span>Open one in Claude to install it. Using a different AI? Open the SKILL.md file on GitHub and paste the text straight in.</span>
+      </div>
+    </div>
+    <a class="rcard" href="https://github.com/celinekrzan/content-engine" target="_blank" rel="noopener">
+      <div class="ricon skill">SKILL</div>
+      <div class="rtext">
+        <strong>Content Engine</strong>
+        <span>The Creator-mode skill from the demo. One piece of content becomes a LinkedIn post, captions, a newsletter intro, and a website blurb  -  in your voice. Free.</span>
+      </div>
+      <div class="rarrow">&#8599;</div>
+    </a>
+    <a class="rcard" href="https://github.com/celinekrzan/persona-builder" target="_blank" rel="noopener">
+      <div class="ricon skill">SKILL</div>
+      <div class="rtext">
+        <strong>Persona Builder</strong>
+        <span>Builds a full picture of your target customer across six dimensions. Point it at your vault. Free.</span>
+      </div>
+      <div class="rarrow">&#8599;</div>
     </a>
     <a class="rcard" href="https://github.com/celinekrzan/clipify" target="_blank" rel="noopener">
-      <div class="ricon git">↗</div>
+      <div class="ricon git">&#8599;</div>
       <div class="rtext">
         <strong>Clipify</strong>
         <span>My open-source skill that turns long videos into 9:16 social clips. Free on GitHub.</span>
       </div>
-      <div class="rarrow">↗</div>
+      <div class="rarrow">&#8599;</div>
     </a>
   </section>
 
